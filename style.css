@@ -1,0 +1,92 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+/* BODY CON FONDO ROMÁNTICO (gradiente rosa) */
+body {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe5e5, #ffb6c1);
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    gap: 20px;
+    max-width: 500px;
+    margin: 20px;
+}
+
+/* CADA PANTALLA */
+.pantalla {
+    width: 100%;
+}
+
+/* GIFS */
+.tenor-gif-embed {
+    display: flex;
+    justify-content: center;
+    max-width: 200px;
+    margin: auto;
+}
+
+/* BOTONES */
+.btn {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 10px;
+    position: relative; /* importante para NO final */
+    height: auto;
+}
+
+/* ESTILO DE LOS BOTONES */
+.btn a {
+    text-decoration: none;
+    color: #111;
+    background: #fff;
+    padding: 10px 25px;
+    border-radius: 8px;
+    box-shadow: 0.5rem 1rem 3rem rgba(0,0,0,0.3);
+    transition: transform 0.2s;
+}
+
+/* HOVER EN BOTONES */
+.btn a:hover {
+    transform: scale(1.1);
+}
+
+/* PANTALLA NO2: separa SI y NO final */
+#pantalla-no2 .btn {
+    height: 100px; /* espacio vertical */
+    gap: 50px; /* más separación horizontal */
+    justify-content: center;
+}
+
+/* BOTÓN NO FINAL */
+#btn-no-final {
+    position: absolute; /* se mueve con JS */
+    top: 50%; /* posición inicial */
+    left: 50%; 
+    transform: translate(-50%, -50%);
+    z-index: 10; /* siempre por encima de SI */
+    cursor: pointer;
+}
+
+/* AJUSTES DE TAMAÑO DE GIFS POR PANTALLA (opcional) */
+#pantalla-no1 .tenor-gif-embed { max-width: 180px; }
+#pantalla-no2 .tenor-gif-embed { max-width: 160px; }
+#pantalla-si .tenor-gif-embed { max-width: 200px; }
+#pantalla-index .tenor-gif-embed { max-width: 200px; }
+#pantalla-bienvenida .tenor-gif-embed { max-width: 200px; }

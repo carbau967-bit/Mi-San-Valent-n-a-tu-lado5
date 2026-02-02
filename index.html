@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Te gustaría salir conmigo?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Música de fondo -->
+<audio id="musica" src="musica1.mp3" loop></audio>
+
+<div class="container">
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="pantalla-bienvenida" class="pantalla">
+        <h1>¡Bienvenida!! 💖</h1>
+        <p>Presiona el botón para comenzar nuestra sorpresa 💌</p>
+        <div class="btn">
+            <a href="#" id="btn-bienvenida">Bienvenida</a>
+        </div>
+    </div>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="pantalla-index" class="pantalla" style="display:none;">
+        <div class="tenor-gif-embed"
+             data-postid="483177085444481817"
+             data-share-method="host"
+             data-aspect-ratio="1"
+             data-width="100%">
+        </div>
+        <script async src="https://tenor.com/embed.js"></script>
+        <h1>Tu negrito te invita a pasar nuestro segundo San Valentín juntos ❤️ ¿Aceptas?</h1>
+        <p>Eres la persona más especial del mundo</p>
+        <div class="btn">
+            <a href="#" id="btn-si">SI</a>
+            <a href="#" id="btn-no1">NO</a>
+        </div>
+    </div>
+
+    <!-- PANTALLA NO1 -->
+    <div id="pantalla-no1" class="pantalla" style="display:none;">
+        <div class="tenor-gif-embed"
+             data-postid="526593924669407500"
+             data-share-method="host"
+             data-aspect-ratio="1.56028"
+             data-width="100%">
+        </div>
+        <h1>¿Cómo que no ctmr? Piénsalo bien</h1>
+        <div class="btn">
+            <a href="#" id="btn-si-no1">SI</a>
+            <a href="#" id="btn-no2">NO</a>
+        </div>
+    </div>
+
+    <!-- PANTALLA NO2 -->
+    <div id="pantalla-no2" class="pantalla" style="display:none;">
+        <div class="tenor-gif-embed"
+             data-postid="21443416"
+             data-share-method="host"
+             data-aspect-ratio="0.95625"
+             data-width="100%">
+        </div>
+        <h1>¿No de nuevo? Jaja, a las buenas o a las malas será 😑</h1>
+        <div class="btn">
+            <a href="#" id="btn-si-no2">SI</a>
+            <a href="#" id="btn-no-final">NO</a>
+        </div>
+    </div>
+
+    <!-- PANTALLA SI -->
+    <div id="pantalla-si" class="pantalla" style="display:none;">
+        <div class="tenor-gif-embed"
+             data-postid="3199198135359664573"
+             data-share-method="host"
+             data-aspect-ratio="1"
+             data-width="100%">
+        </div>
+        <h1>¡Sabía que te gusto! Nos vemos este 14 de febrero 💌</h1>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const musica = document.getElementById("musica");
+
+    function mostrarPantalla(id) {
+        document.querySelectorAll(".pantalla").forEach(p => p.style.display = "none");
+        document.getElementById(id).style.display = "block";
+    }
+
+    // BOTON BIENVENIDA
+    document.getElementById("btn-bienvenida").addEventListener("click", (e) => {
+        e.preventDefault();
+        // Comienza la música
+        musica.play().catch(() => console.log("El navegador bloqueó la música"));
+        // Muestra pantalla principal
+        mostrarPantalla("pantalla-index");
+    });
+
+    // BOTON SI EN PANTALLA PRINCIPAL
+    document.getElementById("btn-si").addEventListener("click", (e) => {
+        e.preventDefault();
+        musica.play().catch(() => console.log("El navegador bloqueó la música"));
+        mostrarPantalla("pantalla-si");
+    });
+
+    // BOTON NO EN PANTALLA PRINCIPAL
+    document.getElementById("btn-no1").addEventListener("click", (e) => {
+        e.preventDefault();
+        mostrarPantalla("pantalla-no1");
+    });
+
+    // BOTON SI EN NO1
+    document.getElementById("btn-si-no1").addEventListener("click", (e) => {
+        e.preventDefault();
+        musica.play().catch(() => console.log("El navegador bloqueó la música"));
+        mostrarPantalla("pantalla-si");
+    });
+
+    // BOTON NO EN NO1
+    document.getElementById("btn-no2").addEventListener("click", (e) => {
+        e.preventDefault();
+        mostrarPantalla("pantalla-no2");
+    });
+
+    // BOTON SI EN NO2
+    document.getElementById("btn-si-no2").addEventListener("click", (e) => {
+        e.preventDefault();
+        musica.play().catch(() => console.log("El navegador bloqueó la música"));
+        mostrarPantalla("pantalla-si");
+    });
+
+    // BOTON NO FINAL (se mueve)
+    const btnNoFinal = document.getElementById("btn-no-final");
+    btnNoFinal.style.position = "absolute";
+    btnNoFinal.addEventListener("mouseenter", () => {
+        const top = Math.random() * 70 + 10;
+        const left = Math.random() * 70 + 10;
+        btnNoFinal.style.top = top + "%";
+        btnNoFinal.style.left = left + "%";
+        btnNoFinal.style.fontWeight = "bolder";
+        btnNoFinal.style.transition = "top 0.3s, left 0.3s";
+    });
+    btnNoFinal.addEventListener("click", (e) => e.preventDefault());
+
+});
+</script>
+
+</body>
+</html>
